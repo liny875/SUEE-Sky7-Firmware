@@ -39,10 +39,12 @@
 
 ## 2　做带按钮的 HUB 扩展
 
-在「扩展中心 → AI 创作 → 导出完整开发包」中获取接口说明和示例。Python 扩展在电脑上运行，能使用当前用户权限。先审查代码，再决定是否点击「运行代码」。仅需显示信息时，优先使用上面的 JSON 页面。
+公开版可在「扩展中心 → 导入扩展」中打开 .sky 文件。Python 扩展在电脑上运行，能使用当前用户权限。先审查代码，再决定是否点击「运行代码」。仅需显示信息时，优先使用上面的 JSON 页面。
 
 ```text
-请根据我提供的 Sky 7 API 1 说明和 focus 示例，设计[可暂停的番茄钟，有开始、暂停、重置按钮]。若缺少开发包或必要接口，先列出所缺材料。只使用开发包已支持的依赖，给出目录、manifest.json、main.py、静态检查和打包步骤。
+请按 Sky 7 API 1 设计[可暂停的番茄钟，有开始、暂停、重置按钮]。只使用 Python 标准库、Pillow 和 PySide6。给出 manifest.json、main.py、静态检查和打包步骤。把这两个文件直接放在 ZIP 根目录，扩展名为 .sky。缺少必要接口时请先说明。
+
+清单沿用第 1 组的 api、device、id、version、name、author、fps 规则，去掉 layers 和 background。api.size 为 (1920, 462)，api.settings 为设置字典。ctx 是包含 time、clock、date、cpu、ram、disk、download 和 elapsed 的字典，elapsed 为经过的秒数。
 
 使用独立的社区 id、作者和版本号，device 为 sky7，type 为 python，entry 为 main.py。实现 create(api)，返回的对象用 render(ctx) 输出 1920 × 462 的 Pillow RGB 图像。时间用真实经过的秒数计算。控件用 widget(parent) 创建，关闭控制页再打开应保留状态。close() 停止定时器和后台任务。
 
