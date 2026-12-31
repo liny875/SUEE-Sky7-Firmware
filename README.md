@@ -4,24 +4,24 @@
 
 [Gitee 国内下载](https://gitee.com/linywkb/suee-sky7-firmware/releases)　·　[GitHub 备用下载](https://github.com/liny875/SUEE-Sky7-Firmware/releases)　·　[AI 开发提示词与页面示例](AI-PROMPTS.md)　·　[English](README.en.md)
 
-**首发准备中。** 目前还没有可公开下载的 HUB 成品或固件。发布后，请在发行页选择对应版本的附件。仓库首页的 ZIP 只包含仓库文件。
+## SUEE HUB v0.9.24 · Windows 10/11 x64
+
+请在 [Gitee 发行页](https://gitee.com/linywkb/suee-sky7-firmware/releases) 找到 `hub-v0.9.24`。若未显示该版本或附件，请用 [GitHub 下载本版](https://github.com/liny875/SUEE-Sky7-Firmware/releases/tag/hub-v0.9.24)。选择 **SUEE-HUB-v0.9.24-windows-x64.zip** 和 `SHA256SUMS.txt`，不要下载平台自动生成的源码包。
+
+本次仅更新桌面软件，无需刷机。暂无公开固件或恢复包。
 
 ## 第一次使用
 
-1. 下载适用于电脑的 SUEE HUB，按发行说明安装。便携版需要完整解压，保留程序旁的依赖目录。
+1. 校验 ZIP 后，将全部文件解压到可写的新目录，预留 650 MB。运行 `SUEE HUB.exe`，首次确认后从 PyPI 下载约 108 MiB 组件，以后可离线启动。无需另装 Python。网络受限时可按包内说明准备离线组件。
 2. 用支持数据传输的 USB 线接上 Sky 7，打开 HUB，点击「连接设备」。
 3. 选择「天际歌词」「动态壁纸」「性能监控」或「扩展中心」。预览满意后点击「应用到 Sky 7」。
 4. 在支持版本检查的 HUB 中，打开「更多选项 → 版本与下载」查看公开版本。检查不会自动安装。仅在需要新功能或发行说明要求时更新固件。
 
-## 该下载哪个文件？
-
-| 你想做什么 | 选择的附件 | 安装前确认 |
-| --- | --- | --- |
-| 在 Windows 上管理歌词、壁纸和性能监控 | SUEE HUB 桌面软件 | 查看支持的 Windows 版本和安装说明 |
-| 更新 Sky 7 主板 | Sky 7 固件 | 核对 PCB 版本、Flash 容量、当前固件版本和适用的升级方式 |
-| 从自行编译的版本恢复官方版本 | 与硬件对应的官方恢复包 | 仅在发行说明明确支持当前设备时使用 |
+启用联网补词时，HUB 可能向对应音乐平台发送歌曲 ID、歌名和歌手。版本检查只读取两个平台的公开发行列表。
 
 ## 安全更新
+
+- 更新 HUB 前请备份 `%LOCALAPPDATA%\SUEE HUB`，从托盘退出旧版并保留原目录。需要回退时，完全退出新版后从原目录启动旧版。
 
 - 每个版本的说明会列出适用范围和升级步骤。8 MiB 与 16 MiB 固件不能混用。无法确认板型时，请先核对主板丝印或联系维护者。
 - 下载后可在 PowerShell 运行 `Get-FileHash -Algorithm SHA256 -LiteralPath "文件路径"`，将结果与该版本的校验清单比对。结果不同请停止安装。
